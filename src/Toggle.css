@@ -1,0 +1,235 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+.page {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  transition: all 0.5s ease;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Day Mode Styles */
+.day-mode {
+  background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);
+}
+
+.day-mode::before {
+  content: '☁️';
+  position: absolute;
+  font-size: 80px;
+  top: 10%;
+  left: 15%;
+  animation: float 6s ease-in-out infinite;
+  opacity: 0.6;
+}
+
+.day-mode::after {
+  content: '☁️';
+  position: absolute;
+  font-size: 60px;
+  top: 20%;
+  right: 20%;
+  animation: float 8s ease-in-out infinite 2s;
+  opacity: 0.5;
+}
+
+/* Night Mode Styles */
+.night-mode {
+  background: linear-gradient(135deg, #2c3e50 0%, #1a1a2e 100%);
+}
+
+.night-mode::before {
+  content: '⭐';
+  position: absolute;
+  font-size: 30px;
+  top: 15%;
+  left: 20%;
+  animation: twinkle 3s ease-in-out infinite;
+}
+
+.night-mode::after {
+  content: '⭐';
+  position: absolute;
+  font-size: 25px;
+  top: 25%;
+  right: 25%;
+  animation: twinkle 4s ease-in-out infinite 1s;
+}
+
+
+.content {
+  text-align: center;
+  z-index: 10;
+  position: relative;
+  padding: 40px;
+}
+
+.title {
+  font-size: 48px;
+  margin-bottom: 20px;
+  font-weight: 700;
+  transition: all 0.5s ease;
+}
+
+.day-mode .title {
+  color: #ff6b6b;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.night-mode .title {
+  color: #f1c40f;
+  text-shadow: 0 0 20px rgba(241, 196, 15, 0.5);
+}
+
+.description {
+  font-size: 20px;
+  margin-bottom: 40px;
+  transition: all 0.5s ease;
+}
+
+.day-mode .description {
+  color: #2d3436;
+}
+
+.night-mode .description {
+  color: #bdc3c7;
+}
+
+.mode-toggle-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 18px 40px;
+  font-size: 18px;
+  font-weight: 600;
+  border: none;
+  border-radius: 50px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+  margin-bottom: 40px;
+}
+
+.day-mode .mode-toggle-btn {
+  background: linear-gradient(145deg, #667eea, #764ba2);
+  color: white;
+}
+
+.day-mode .mode-toggle-btn:hover {
+  background: linear-gradient(145deg, #764ba2, #667eea);
+  transform: translateY(-3px);
+  box-shadow: 0 12px 30px rgba(102, 126, 234, 0.4);
+}
+
+.night-mode .mode-toggle-btn {
+  background: linear-gradient(145deg, #f39c12, #f1c40f);
+  color: #2c3e50;
+}
+
+.night-mode .mode-toggle-btn:hover {
+  background: linear-gradient(145deg, #f1c40f, #f39c12);
+  transform: translateY(-3px);
+  box-shadow: 0 12px 30px rgba(241, 196, 15, 0.4);
+}
+
+.mode-toggle-btn:active {
+  transform: translateY(-1px);
+}
+
+.toggle-icon {
+  font-size: 24px;
+  animation: rotate 0.5s ease;
+}
+
+@keyframes rotate {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.toggle-label {
+  letter-spacing: 0.5px;
+}
+
+.info-card {
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(10px);
+  border-radius: 20px;
+  padding: 30px;
+  max-width: 400px;
+  margin: 0 auto;
+  transition: all 0.5s ease;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.day-mode .info-card {
+  background: rgba(255, 255, 255, 0.8);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+}
+
+.night-mode .info-card {
+  background: rgba(26, 26, 46, 0.8);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.info-card h2 {
+  font-size: 24px;
+  margin-bottom: 20px;
+  transition: all 0.5s ease;
+}
+
+.day-mode .info-card h2 {
+  color: #2d3436;
+}
+
+.night-mode .info-card h2 {
+  color: #f1c40f;
+}
+
+.info-card ul {
+  list-style: none;
+  text-align: left;
+}
+
+.info-card li {
+  padding: 10px 0;
+  font-size: 16px;
+  border-bottom: 1px solid rgba(128, 128, 128, 0.2);
+  transition: all 0.5s ease;
+}
+
+.info-card li:last-child {
+  border-bottom: none;
+}
+
+.day-mode .info-card li {
+  color: #2d3436;
+}
+
+.night-mode .info-card li {
+  color: #bdc3c7;
+}
+
+.info-card strong {
+  font-weight: 700;
+  transition: all 0.5s ease;
+}
+
+.day-mode .info-card strong {
+  color: #ff6b6b;
+}
+
+.night-mode .info-card strong {
+  color: #f39c12;
+}
